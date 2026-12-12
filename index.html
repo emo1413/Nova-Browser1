@@ -4,9 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nova Browser — Chromium Tabanlı Gelişmiş Tarayıcı Sistemi</title>
-    <meta name="description" content="Chromium tabanlı, çalışma alanları, bölünmüş ekran, gelişmiş gizlilik kalkanı, okuyucu modu ve geliştirici araçlarına sahip yeni nesil web tarayıcı sistemi." />
+    <meta
+      name="description"
+      content="Chromium tabanlı, çalışma alanları, bölünmüş ekran, gelişmiş gizlilik kalkanı, okuyucu modu ve geliştirici araçlarına sahip yeni nesil web tarayıcı sistemi."
+    />
     <meta property="og:title" content="Nova Browser — Chromium Tabanlı Gelişmiş Tarayıcı Sistemi" />
-    <meta property="og:description" content="Chromium tabanlı, çalışma alanları, bölünmüş ekran, gelişmiş gizlilik kalkanı, okuyucu modu ve geliştirici araçlarına sahip yeni nesil web tarayıcı sistemi." />
+    <meta
+      property="og:description"
+      content="Chromium tabanlı, çalışma alanları, bölünmüş ekran, gelişmiş gizlilik kalkanı, okuyucu modu ve geliştirici araçlarına sahip yeni nesil web tarayıcı sistemi."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +21,148 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#0d1117] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white overflow-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="nova-app" class="nova-shell">
+      <!-- Vertical Tab Sidebar (shown when tabLayout === 'vertical') -->
+      <aside id="vertical-sidebar" class="vertical-sidebar hidden" aria-label="Dikey Sekme Çubuğu"></aside>
+
+      <!-- Main Browser Column -->
+      <div class="browser-main">
+        <!-- Horizontal Tab Strip (shown when tabLayout === 'horizontal') -->
+        <header id="horizontal-tabstrip" class="tabstrip" aria-label="Sekme Çubuğu"></header>
+
+        <!-- Primary Navigation & Omnibox Toolbar -->
+        <div id="toolbar-wrap" class="toolbar-wrap">
+          <div class="toolbar-row">
+            <!-- Left Navigation Cluster -->
+            <div class="nav-cluster">
+              <button type="button" id="btn-back" class="icon-btn" title="Geri" aria-label="Geri"></button>
+              <button
+                type="button"
+                id="btn-forward"
+                class="icon-btn hide-xs"
+                title="İleri"
+                aria-label="İleri"
+              ></button>
+              <button type="button" id="btn-reload" class="icon-btn" title="Yenile" aria-label="Sayfayı yenile"></button>
+              <button
+                type="button"
+                id="btn-home"
+                class="icon-btn hide-sm"
+                title="Ana Sayfa"
+                aria-label="Ana Sayfa"
+              ></button>
+            </div>
+
+            <!-- Omnibox Container -->
+            <div id="omnibox-wrap" class="omnibox-wrap">
+              <form id="omnibox-form" class="omnibox-form" autocomplete="off">
+                <button
+                  type="button"
+                  id="btn-shield"
+                  class="shield-btn"
+                  title="Nova Gizlilik Kalkanı ve Site Bilgisi"
+                  aria-label="Nova Gizlilik Kalkanı"
+                ></button>
+                <span class="omnibox-divider hide-xs" aria-hidden="true"></span>
+                <input
+                  id="omnibox-input"
+                  type="text"
+                  class="omnibox-input"
+                  placeholder="Adres yazın veya Nova ile arayın..."
+                  aria-label="Adres ve arama çubuğu"
+                  spellcheck="false"
+                />
+                <div id="omnibox-inline-actions" class="omnibox-inline-actions"></div>
+              </form>
+
+              <!-- Shield Popover -->
+              <div id="shield-popover" class="popover shield-popover hidden" role="dialog" aria-label="Nova Gizlilik Kalkanı"></div>
+
+              <!-- Omnibox Autocomplete Dropdown -->
+              <div id="omnibox-dropdown" class="omnibox-dropdown hidden" role="listbox"></div>
+            </div>
+
+            <!-- Right Utility Cluster -->
+            <div class="utility-cluster">
+              <div id="pinned-ext-cluster" class="pinned-ext-cluster hide-md"></div>
+              <button
+                type="button"
+                id="btn-cmd"
+                class="icon-btn hide-xs"
+                title="Hızlı Komut Paleti (Ctrl+K)"
+                aria-label="Hızlı Komut Paleti"
+              ></button>
+              <button
+                type="button"
+                id="btn-split"
+                class="icon-btn hide-sm"
+                title="Bölünmüş Ekran"
+                aria-label="Bölünmüş Ekran"
+              ></button>
+              <button
+                type="button"
+                id="btn-sidepanel"
+                class="icon-btn hide-sm"
+                title="Yan Panel (Okuma Listesi, Notlar, Araçlar)"
+                aria-label="Yan Panel"
+              ></button>
+              <button
+                type="button"
+                id="btn-devtools"
+                class="icon-btn hide-sm"
+                title="Geliştirici Araçları (F12)"
+                aria-label="Geliştirici Araçları"
+              ></button>
+              <span class="toolbar-divider hide-sm" aria-hidden="true"></span>
+
+              <div class="menu-anchor">
+                <button
+                  type="button"
+                  id="btn-menu"
+                  class="icon-btn"
+                  title="Nova Menüsü"
+                  aria-label="Nova Menüsü"
+                ></button>
+                <div id="browser-menu" class="popover browser-menu hidden" role="menu"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookmarks Bar -->
+          <div id="bookmarks-bar" class="bookmarks-bar"></div>
+        </div>
+
+        <!-- Workspace Body (Viewport + Optional Split Pane + Optional Side Panel) -->
+        <div class="workspace-body">
+          <div class="viewport-column">
+            <div class="panes-row">
+              <main id="primary-viewport" class="viewport-pane"></main>
+              <section id="split-viewport" class="viewport-pane split-pane hidden"></section>
+            </div>
+            <!-- Docked DevTools Drawer -->
+            <section id="devtools-panel" class="devtools-panel hidden" aria-label="Nova Geliştirici Araçları"></section>
+          </div>
+
+          <!-- Right Side Panel -->
+          <aside id="side-panel" class="side-panel hidden" aria-label="Nova Yan Panel"></aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Palette Modal -->
+    <div id="command-palette-overlay" class="modal-overlay hidden">
+      <div id="command-palette-dialog" class="cmd-dialog" role="dialog" aria-label="Hızlı Komut Paleti"></div>
+    </div>
+
+    <!-- Tab Context Menu -->
+    <div id="tab-context-menu" class="popover context-menu hidden" role="menu"></div>
+
+    <!-- Click-away Backdrop -->
+    <div id="popover-backdrop" class="popover-backdrop hidden"></div>
+
+    <script type="module" src="/src/app.js"></script>
   </body>
 </html>
