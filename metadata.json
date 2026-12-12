@@ -1,0 +1,6 @@
+{
+  "name": "Nova Browser",
+  "description": "Chromium tabanlı, çalışma alanları, bölünmüş ekran, gelişmiş gizlilik kalkanı, okuyucu modu ve geliştirici araçlarına sahip yeni nesil web tarayıcı sistemi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
